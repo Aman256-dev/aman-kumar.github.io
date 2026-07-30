@@ -9,12 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#07080f;--bg2:#0d1017;--bg3:#111520;
-  --em:#00ffaa;--em2:#4d9fff;--em3:#bf8cff;
-  --card:rgba(255,255,255,0.03);--cb:rgba(255,255,255,0.07);
-  --t1:#f2f5ff;--t2:#7a8fa8;--t3:#3a4a5a;
-}
+:root{--bg:#07080f;--em:#00ffaa;--em2:#4d9fff;--em3:#bf8cff;--t1:#f2f5ff;--t2:#7a8fa8;--t3:#3a4a5a}
 html{scroll-behavior:smooth}
 body{background:var(--bg);font-family:'Space Grotesk',sans-serif;color:var(--t1);min-height:100vh}
 canvas#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
@@ -33,15 +28,17 @@ canvas#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-even
 @keyframes blink{0%,100%{opacity:1;box-shadow:0 0 6px #00ffaa}50%{opacity:.5;box-shadow:none}}
 .hero-name{font-size:clamp(2rem,6vw,3rem);font-weight:700;letter-spacing:-2px;line-height:1;margin-bottom:.4rem}
 .hero-name .em{color:#00ffaa}
+.hero-summary{font-size:12px;color:var(--t2);line-height:1.7;max-width:580px;margin:0 auto 1.25rem;text-align:center}
 .hero-role{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--t2);margin-bottom:1.25rem}
 .tag-cloud{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:1.5rem;max-width:560px;margin-left:auto;margin-right:auto}
 .tc{font-size:11px;padding:4px 12px;border-radius:20px;border:1px solid rgba(255,255,255,0.08);color:#aab;background:rgba(255,255,255,0.04);font-weight:500;transition:all .2s;cursor:default}
 .tc:hover{border-color:rgba(0,255,170,0.45);color:#00ffaa;background:rgba(0,255,170,0.06)}
 .tc-live{border-color:rgba(0,255,170,0.4)!important;color:#00ffaa!important;background:rgba(0,255,170,0.07)!important}
-.hero-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.hero-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:1rem}
 .hl-btn{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;color:var(--t2);padding:6px 14px;border-radius:20px;border:1px solid rgba(255,255,255,0.09);background:rgba(255,255,255,0.03);text-decoration:none;transition:all .2s}
 .hl-btn:hover{color:#00ffaa;border-color:rgba(0,255,170,0.4);background:rgba(0,255,170,0.05)}
 .hl-btn i{font-size:14px}
+.hl-btn-em{border-color:rgba(0,255,170,0.35)!important;color:#00ffaa!important;background:rgba(0,255,170,0.07)!important}
 
 /* KPI */
 .kpi-bar{display:grid;grid-template-columns:repeat(4,1fr);border-radius:16px;border:1px solid rgba(255,255,255,0.07);background:rgba(13,16,23,0.85);overflow:hidden;margin-bottom:12px}
@@ -51,7 +48,7 @@ canvas#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-even
 .kpi-n .ac{color:#00ffaa;font-size:1.1rem}
 .kpi-l{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
 
-/* GRID */
+/* LAYOUT */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .pane{background:rgba(13,16,23,0.85);backdrop-filter:blur(12px);border-radius:16px;border:1px solid rgba(255,255,255,0.07);padding:1.5rem}
 .sec-label{font-size:9px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#4d9fff;margin-bottom:1rem}
@@ -63,6 +60,7 @@ canvas#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-even
 .exp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
 .exp-co{font-size:13px;font-weight:600;color:var(--t1)}
 .exp-role{font-size:11px;color:#00ffaa;font-weight:500}
+.exp-loc{font-size:10px;color:var(--t3);margin-top:1px}
 .exp-date{font-size:10px;color:var(--t3);background:rgba(255,255,255,0.04);padding:2px 8px;border-radius:20px;border:1px solid rgba(255,255,255,0.07);white-space:nowrap;flex-shrink:0}
 .exp-now{font-size:9px;color:#00ffaa;background:rgba(0,255,170,0.1);border:1px solid rgba(0,255,170,0.25);padding:2px 8px;border-radius:20px;font-weight:600;flex-shrink:0;animation:blink 2.5s infinite}
 .exp-desc{font-size:11px;color:var(--t2);line-height:1.55;margin-bottom:6px}
@@ -72,13 +70,13 @@ canvas#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-even
 
 /* SKILLS */
 .orb-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.orb-label{font-size:12px;color:var(--t1);font-weight:500;width:150px;flex-shrink:0}
+.orb-label{font-size:12px;color:var(--t1);font-weight:500;width:155px;flex-shrink:0}
 .orb-track{flex:1;height:4px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden}
 .orb-fill{height:100%;border-radius:2px;background:#00ffaa;width:0;transition:width 1.3s cubic-bezier(.4,0,.2,1)}
 .orb-pct{font-size:10px;color:#00ffaa;font-weight:600;width:30px;text-align:right;flex-shrink:0}
 
 /* TIMELINE */
-.tl{position:relative;padding-left:20px;margin-top:1.25rem}
+.tl{position:relative;padding-left:20px}
 .tl::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:rgba(255,255,255,0.07)}
 .tl-item{position:relative;margin-bottom:13px}
 .tl-item:last-child{margin-bottom:0}
@@ -86,15 +84,17 @@ canvas#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-even
 .tl-dot-off{background:#1e2e3e;border:1px solid rgba(255,255,255,0.12);box-shadow:none}
 .tl-yr{font-size:10px;color:#00ffaa;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .tl-title{font-size:12px;font-weight:500;color:var(--t1)}
+.tl-sub{font-size:11px;color:var(--t3)}
 
 /* PROJECTS */
-.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.proj{border-radius:12px;border:1px solid rgba(255,255,255,0.07);background:rgba(255,255,255,0.025);padding:1rem;transition:all .25s;transform-style:preserve-3d;will-change:transform}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.proj{border-radius:12px;border:1px solid rgba(255,255,255,0.07);background:rgba(255,255,255,0.025);padding:1rem;transition:all .25s;transform-style:preserve-3d;will-change:transform;cursor:default}
 .proj:hover{border-color:rgba(0,255,170,0.3);background:rgba(0,255,170,0.04)}
 .proj-ico{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:.7rem}
 .ico-g{background:rgba(0,255,170,0.1)} .ico-g i{color:#00ffaa;font-size:16px}
 .ico-b{background:rgba(77,159,255,0.1)} .ico-b i{color:#4d9fff;font-size:16px}
 .ico-p{background:rgba(191,140,255,0.1)} .ico-p i{color:#bf8cff;font-size:16px}
+.ico-r{background:rgba(226,75,74,0.1)} .ico-r i{color:#f09595;font-size:16px}
 .proj-t{font-size:12px;font-weight:600;color:var(--t1);margin-bottom:4px}
 .proj-d{font-size:11px;color:var(--t2);line-height:1.5;margin-bottom:7px}
 
@@ -106,7 +106,7 @@ canvas#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-even
 .about-title{font-size:12px;font-weight:600;color:var(--t1);margin-bottom:.4rem}
 .about-body{font-size:11px;color:var(--t2);line-height:1.6}
 
-/* CERTS */
+/* CERTS & EDU */
 .cert-row{display:flex;align-items:center;gap:10px;padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,0.05)}
 .cert-row:last-child{border:none}
 .cert-ico{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -121,7 +121,6 @@ canvas#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-even
 .footer-left{font-size:11px;color:var(--t3)}
 .footer-left span{color:#00ffaa}
 
-/* RESPONSIVE */
 @media(max-width:600px){
   .grid2{grid-template-columns:1fr}
   .proj-grid{grid-template-columns:1fr}
@@ -136,6 +135,7 @@ canvas#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-even
 <canvas id="bg-canvas"></canvas>
 <div class="port">
 
+  <!-- HERO -->
   <div class="hero">
     <div class="hero-glow"></div>
     <div class="hero-inner">
@@ -144,129 +144,150 @@ canvas#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-even
         <div class="av-status"></div>
       </div>
       <div class="hero-name">Aman <span class="em">Kumar</span></div>
-      <div class="hero-role">Data Analyst &nbsp;·&nbsp; BI Specialist &nbsp;·&nbsp; MIS Expert &nbsp;·&nbsp; Gurugram, India</div>
+      <div class="hero-role">MIS Executive &nbsp;·&nbsp; Data Analyst &nbsp;·&nbsp; BI Specialist</div>
+      <p class="hero-summary">Data Analyst and MIS Executive with 4+ years across Fintech, E-Commerce, and Ed-Tech. Specializes in end-to-end BI dashboard development, automated reporting pipelines, and translating raw data into executive-level business insights.</p>
       <div class="tag-cloud">
         <span class="tc tc-live">Available for opportunities</span>
-        <span class="tc">Power BI</span><span class="tc">Tableau</span>
-        <span class="tc">SQL Server</span><span class="tc">Python</span>
-        <span class="tc">Looker Studio</span><span class="tc">Advanced Excel</span>
-        <span class="tc">DAX &amp; Power Query</span><span class="tc">Cross-industry analyst</span>
+        <span class="tc">Power BI · DAX · RLS</span>
+        <span class="tc">Tableau</span>
+        <span class="tc">SQL Server</span>
+        <span class="tc">Python · Pandas</span>
+        <span class="tc">Looker Studio</span>
+        <span class="tc">Advanced Excel</span>
+        <span class="tc">Predictive Modelling</span>
+        <span class="tc">Gurugram, India</span>
       </div>
       <div class="hero-links">
         <a class="hl-btn" href="tel:+918882682042"><i class="ti ti-phone"></i>+91 88826 82042</a>
         <a class="hl-btn" href="mailto:Akrawat428@gmail.com"><i class="ti ti-mail"></i>Email me</a>
         <a class="hl-btn" href="https://www.linkedin.com/in/aman-kumar-0076a7214" target="_blank"><i class="ti ti-brand-linkedin"></i>LinkedIn</a>
         <a class="hl-btn" href="https://github.com/Aman256-dev/power-bi-project" target="_blank"><i class="ti ti-brand-github"></i>GitHub</a>
+        <a class="hl-btn" href="projects.html"><i class="ti ti-folder"></i>Projects</a>
+        <a class="hl-btn hl-btn-em" href="dashboard.html"><i class="ti ti-chart-bar"></i>Live Dashboard ↗</a>
       </div>
     </div>
   </div>
 
+  <!-- KPI -->
   <div class="kpi-bar">
-    <div class="kpi"><div class="kpi-n" data-val="4.9" data-dec="1">0<span class="ac">+</span></div><div class="kpi-l">Years experience</div></div>
+    <div class="kpi"><div class="kpi-n" data-val="4" data-dec="0">0<span class="ac">+</span></div><div class="kpi-l">Years experience</div></div>
     <div class="kpi"><div class="kpi-n" data-val="35" data-dec="0">0<span class="ac">%</span></div><div class="kpi-l">Effort automated</div></div>
     <div class="kpi"><div class="kpi-n" data-val="40" data-dec="0">0<span class="ac">%</span></div><div class="kpi-l">Faster reports</div></div>
     <div class="kpi"><div class="kpi-n" data-val="3" data-dec="0">0<span class="ac"></span></div><div class="kpi-l">Industries mastered</div></div>
   </div>
 
+  <!-- EXP + SKILLS -->
   <div class="grid2">
     <div class="pane">
       <div class="sec-label">Work experience</div>
+
       <div class="exp-card">
-        <div class="exp-top"><div><div class="exp-co">Ambak · TENB Fintech</div><div class="exp-role">MIS Executive</div></div><span class="exp-now">Live now</span></div>
-        <div class="exp-desc">Driving data operations in India's home loan fintech sector. KPI dashboards, cross-team reporting, and operational analytics from Gurugram HQ.</div>
-        <div class="chip-row"><span class="chip">Fintech</span><span class="chip">MIS</span><span class="chip">KPI Dashboards</span></div>
+        <div class="exp-top"><div><div class="exp-co">Ambak · TENB Fintech Pvt. Ltd.</div><div class="exp-role">MIS Executive</div><div class="exp-loc">Gurugram, Haryana</div></div><span class="exp-now">Live now</span></div>
+        <div class="exp-desc">Designing MIS dashboards for home loan KPIs. Automating report delivery for leadership. Building single-source-of-truth reporting with ops, sales &amp; product teams. <span class="ht">99%+ data accuracy</span> maintained.</div>
+        <div class="chip-row"><span class="chip">Fintech</span><span class="chip">MIS</span><span class="chip">KPI Dashboards</span><span class="chip">Power BI</span></div>
       </div>
+
       <div class="exp-card">
-        <div class="exp-top"><div><div class="exp-co">Olympiad Success</div><div class="exp-role">Senior Operations Executive</div></div><span class="exp-date">2024–2025</span></div>
-        <div class="exp-desc">Looker Studio dashboards + Python automation → <span class="ht">35% less manual work</span>. Ed-tech marketing analytics.</div>
-        <div class="chip-row"><span class="chip">Python</span><span class="chip">Looker Studio</span><span class="chip">Google Sheets</span></div>
+        <div class="exp-top"><div><div class="exp-co">Olympiad Success</div><div class="exp-role">Senior Operations Executive</div><div class="exp-loc">Delhi / Remote</div></div><span class="exp-date">2024–2025</span></div>
+        <div class="exp-desc">Looker Studio dashboards for <span class="ht">10+ internal teams</span>. Python automation → <span class="ht">35% less manual effort</span>. Optimized CRM-to-marketing data pipelines. <span class="ht">99%+ data accuracy</span> across all datasets.</div>
+        <div class="chip-row"><span class="chip">Python</span><span class="chip">Looker Studio</span><span class="chip">Google Sheets</span><span class="chip">Ed-Tech</span></div>
       </div>
+
       <div class="exp-card">
-        <div class="exp-top"><div><div class="exp-co">Biba Fashion Limited</div><div class="exp-role">MIS Executive</div></div><span class="exp-date">2021–2023</span></div>
-        <div class="exp-desc">Power BI &amp; Tableau dashboards for 100+ stakeholders. <span class="ht">25% campaign boost</span>. Discovered <span class="ht">2 new product lines</span> via data research.</div>
-        <div class="chip-row"><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">SQL</span></div>
+        <div class="exp-top"><div><div class="exp-co">BIBA Private Limited</div><div class="exp-role">MIS Executive</div><div class="exp-loc">Delhi</div></div><span class="exp-date">2021–2023</span></div>
+        <div class="exp-desc">Power BI &amp; Tableau dashboards for <span class="ht">100+ stakeholders</span>. Marketing analysis → <span class="ht">25% campaign boost</span>. Discovered <span class="ht">2 new product lines</span> via market data. Reports <span class="ht">40% faster</span>.</div>
+        <div class="chip-row"><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">SQL</span><span class="chip">Fashion</span></div>
       </div>
     </div>
-    <div class="pane">
-      <div class="sec-label">Technical skills</div>
-      <div class="orb-row"><span class="orb-label">Power BI · DAX · RLS</span><div class="orb-track"><div class="orb-fill" data-w="92"></div></div><span class="orb-pct">92%</span></div>
-      <div class="orb-row"><span class="orb-label">Advanced Excel</span><div class="orb-track"><div class="orb-fill" data-w="90"></div></div><span class="orb-pct">90%</span></div>
-      <div class="orb-row"><span class="orb-label">SQL Server</span><div class="orb-track"><div class="orb-fill" data-w="88"></div></div><span class="orb-pct">88%</span></div>
-      <div class="orb-row"><span class="orb-label">Tableau</span><div class="orb-track"><div class="orb-fill" data-w="85"></div></div><span class="orb-pct">85%</span></div>
-      <div class="orb-row"><span class="orb-label">Looker Studio</span><div class="orb-track"><div class="orb-fill" data-w="83"></div></div><span class="orb-pct">83%</span></div>
-      <div class="orb-row"><span class="orb-label">Python · Pandas</span><div class="orb-track"><div class="orb-fill" data-w="80"></div></div><span class="orb-pct">80%</span></div>
-      <div class="orb-row"><span class="orb-label">Statistical Analysis</span><div class="orb-track"><div class="orb-fill" data-w="72"></div></div><span class="orb-pct">72%</span></div>
-      <div class="tl">
-        <div class="sec-label" style="margin-bottom:.75rem">Career timeline</div>
-        <div class="tl-item"><div class="tl-dot"></div><div class="tl-yr">Jan 2026 → Now</div><div class="tl-title">MIS Executive · Ambak Fintech</div></div>
-        <div class="tl-item"><div class="tl-dot"></div><div class="tl-yr">2024 – 2025</div><div class="tl-title">Sr. Ops Exec · Olympiad Success</div></div>
-        <div class="tl-item"><div class="tl-dot"></div><div class="tl-yr">2021 – 2023</div><div class="tl-title">MIS Executive · Biba Fashion</div></div>
-        <div class="tl-item"><div class="tl-dot tl-dot-off"></div><div class="tl-yr">2023 – 2024</div><div class="tl-title">Diploma in Data Science · XL Academy</div></div>
-        <div class="tl-item"><div class="tl-dot tl-dot-off"></div><div class="tl-yr">2018 – 2021</div><div class="tl-title">B.A. · University of Delhi</div></div>
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="pane">
+        <div class="sec-label">Technical skills</div>
+        <div class="orb-row"><span class="orb-label">Power BI · DAX · RLS</span><div class="orb-track"><div class="orb-fill" data-w="92"></div></div><span class="orb-pct">92%</span></div>
+        <div class="orb-row"><span class="orb-label">Advanced Excel · Macros</span><div class="orb-track"><div class="orb-fill" data-w="90"></div></div><span class="orb-pct">90%</span></div>
+        <div class="orb-row"><span class="orb-label">SQL Server</span><div class="orb-track"><div class="orb-fill" data-w="88"></div></div><span class="orb-pct">88%</span></div>
+        <div class="orb-row"><span class="orb-label">Tableau</span><div class="orb-track"><div class="orb-fill" data-w="85"></div></div><span class="orb-pct">85%</span></div>
+        <div class="orb-row"><span class="orb-label">Looker Studio</span><div class="orb-track"><div class="orb-fill" data-w="83"></div></div><span class="orb-pct">83%</span></div>
+        <div class="orb-row"><span class="orb-label">Python · Pandas · NumPy</span><div class="orb-track"><div class="orb-fill" data-w="80"></div></div><span class="orb-pct">80%</span></div>
+        <div class="orb-row"><span class="orb-label">Statistical Analysis</span><div class="orb-track"><div class="orb-fill" data-w="74"></div></div><span class="orb-pct">74%</span></div>
+      </div>
+
+      <div class="pane">
+        <div class="sec-label">Career timeline</div>
+        <div class="tl">
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-yr">Jan 2026 → Now</div><div class="tl-title">MIS Executive · Ambak Fintech</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-yr">2024 – 2025</div><div class="tl-title">Sr. Ops Exec · Olympiad Success</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-yr">2021 – 2023</div><div class="tl-title">MIS Executive · BIBA Pvt. Ltd.</div></div>
+          <div class="tl-item"><div class="tl-dot tl-dot-off"></div><div class="tl-yr">2022 – 2025</div><div class="tl-title">B.Ed. · Maharaja Suhel Dev State Univ.</div><div class="tl-sub">Pursued alongside career</div></div>
+          <div class="tl-item"><div class="tl-dot tl-dot-off"></div><div class="tl-yr">2023 – 2024</div><div class="tl-title">Diploma in Data Science · XL Academy</div></div>
+          <div class="tl-item"><div class="tl-dot tl-dot-off"></div><div class="tl-yr">2018 – 2021</div><div class="tl-title">B.A. · University of Delhi</div></div>
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- PROJECTS -->
   <div class="pane" style="margin-bottom:12px">
     <div class="sec-label">Featured projects</div>
     <div class="proj-grid">
       <div class="proj" id="p1">
-        <div class="proj-ico ico-g"><i class="ti ti-medal"></i></div>
-        <div class="proj-t">Olympics Data Dashboard</div>
-        <div class="proj-d">All-time medalist explorer across 116 years of Olympic history (1896–2012) — filters, trends, country breakdowns.</div>
-        <div class="chip-row"><span class="chip">Advanced Excel</span></div>
-      </div>
-      <div class="proj" id="p2">
         <div class="proj-ico ico-b"><i class="ti ti-shopping-cart"></i></div>
         <div class="proj-t">E-Commerce Sales Dashboard</div>
-        <div class="proj-d">Daily/weekly/monthly revenue with multi-dimension drill-down for C-suite decision making.</div>
+        <div class="proj-d">Multi-dimension revenue drill-down (daily/weekly/monthly) for C-suite. Contributed to a <span class="ht">15% sales increase</span>.</div>
         <div class="chip-row"><span class="chip">Tableau</span><span class="chip">SQL Server</span></div>
       </div>
-      <div class="proj" id="p3">
+      <div class="proj" id="p2">
         <div class="proj-ico ico-p"><i class="ti ti-chart-dots"></i></div>
         <div class="proj-t">Marketing Performance Hub</div>
-        <div class="proj-d">Campaign analytics — engagement, conversions, ROI — driving a <span class="ht">25% improvement</span> at Biba Fashion.</div>
+        <div class="proj-d">Campaign analytics tracking engagement, conversions &amp; ROI — drove <span class="ht">25% campaign improvement</span> at Biba.</div>
         <div class="chip-row"><span class="chip">Power BI</span><span class="chip">Python</span></div>
+      </div>
+      <div class="proj" id="p3">
+        <div class="proj-ico ico-r"><i class="ti ti-virus"></i></div>
+        <div class="proj-t">COVID-19 Global Dashboard</div>
+        <div class="proj-d">Real-time global tracker for cases, recoveries &amp; fatalities with trend analysis for health strategy decisions.</div>
+        <div class="chip-row"><span class="chip">Power BI</span><span class="chip">Tableau</span></div>
+      </div>
+      <div class="proj" id="p4">
+        <div class="proj-ico ico-g"><i class="ti ti-medal"></i></div>
+        <div class="proj-t">Summer Olympics Historical Dashboard</div>
+        <div class="proj-d">116 years of Olympic data (1896–2012) — medal trends, country filters, historical breakdowns.</div>
+        <div class="chip-row"><span class="chip">Advanced Excel</span><span class="chip">Pivot Tables</span></div>
       </div>
     </div>
   </div>
 
+  <!-- WHAT MAKES AMAN DIFFERENT -->
   <div class="pane" style="margin-bottom:12px">
     <div class="sec-label">What makes Aman different</div>
     <div class="about-grid">
-      <div class="about-card"><i class="ti ti-world about-icon"></i><div class="about-title">Cross-industry expertise</div><div class="about-body">Fashion retail → Ed-Tech → Fintech. Three industries, three different business models — a rare analytical breadth most analysts never develop.</div></div>
+      <div class="about-card"><i class="ti ti-world about-icon"></i><div class="about-title">Cross-industry expertise</div><div class="about-body">Fintech → Fashion retail → Ed-Tech. Three industries, three very different business models — a rare analytical breadth most analysts never develop.</div></div>
       <div class="about-card"><i class="ti ti-bolt about-icon"></i><div class="about-title">Automation-first mindset</div><div class="about-body">Every manual report is a problem waiting to be solved. 35% effort reduction at Olympiad Success, 40% faster reporting at Biba — through smart Python pipelines.</div></div>
       <div class="about-card"><i class="ti ti-eye about-icon"></i><div class="about-title">Storytelling with data</div><div class="about-body">Dashboards built for decision-makers, not data teams. Clean layouts, clear signals, zero noise — because the best insight is the one that gets acted on.</div></div>
-      <div class="about-card"><i class="ti ti-trending-up about-icon"></i><div class="about-title">Business impact focus</div><div class="about-body">Uncovered 2 new product lines at Biba. Boosted campaign engagement 25%. The goal is never a prettier chart — it's a better business outcome.</div></div>
+      <div class="about-card"><i class="ti ti-trending-up about-icon"></i><div class="about-title">Business impact focus</div><div class="about-body">Uncovered 2 new product lines at Biba. Boosted campaign engagement 25%. 99%+ data accuracy maintained. The goal is never a prettier chart — it's a better outcome.</div></div>
     </div>
   </div>
 
+  <!-- CERTS + EDU -->
   <div class="grid2">
     <div class="pane">
       <div class="sec-label">Certifications</div>
-      <div class="cert-row"><div class="cert-ico ci1"><i class="ti ti-award"></i></div><div><div class="cert-name">Business / Data Analyst</div><div class="cert-org">XL Academy</div></div></div>
+      <div class="cert-row"><div class="cert-ico ci1"><i class="ti ti-award"></i></div><div><div class="cert-name">Certified Business / Data Analyst</div><div class="cert-org">XL Academy</div></div></div>
       <div class="cert-row"><div class="cert-ico ci2"><i class="ti ti-award"></i></div><div><div class="cert-name">Certified Data Analyst</div><div class="cert-org">Accenture</div></div></div>
       <div class="cert-row"><div class="cert-ico ci3"><i class="ti ti-award"></i></div><div><div class="cert-name">Advanced Excel &amp; Power BI</div><div class="cert-org">Udemy</div></div></div>
     </div>
     <div class="pane">
-      <div class="sec-label">Core competencies</div>
-      <div style="display:flex;flex-wrap:wrap;gap:5px">
-        <span class="chip" style="padding:4px 9px">Business Intelligence</span>
-        <span class="chip" style="padding:4px 9px">Dashboard Design</span>
-        <span class="chip" style="padding:4px 9px">Predictive Modelling</span>
-        <span class="chip" style="padding:4px 9px">Process Automation</span>
-        <span class="chip" style="padding:4px 9px">Data Storytelling</span>
-        <span class="chip" style="padding:4px 9px">Campaign Analytics</span>
-        <span class="chip" style="padding:4px 9px">Stakeholder Reporting</span>
-        <span class="chip" style="padding:4px 9px">Market Research</span>
-        <span class="chip" style="padding:4px 9px">Hindi &amp; English</span>
-      </div>
+      <div class="sec-label">Education</div>
+      <div class="cert-row"><div class="cert-ico ci2"><i class="ti ti-school"></i></div><div><div class="cert-name">Bachelor of Education (B.Ed.)</div><div class="cert-org">Maharaja Suhel Dev State University · 2022–2025</div></div></div>
+      <div class="cert-row"><div class="cert-ico ci1"><i class="ti ti-school"></i></div><div><div class="cert-name">Diploma in Data Science</div><div class="cert-org">XL Academy · 2023–2024</div></div></div>
+      <div class="cert-row"><div class="cert-ico ci3"><i class="ti ti-school"></i></div><div><div class="cert-name">Bachelor of Arts</div><div class="cert-org">University of Delhi · 2018–2021</div></div></div>
     </div>
   </div>
 
+  <!-- FOOTER -->
   <div class="footer">
     <div class="footer-left">Driven by data &nbsp;·&nbsp; Built for impact &nbsp;·&nbsp; <span>Aman Kumar · Gurugram</span></div>
-    <div style="font-size:11px;color:var(--t3)">© 2026 Aman Kumar</div>
+    <a href="dashboard.html" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#00ffaa;background:rgba(0,255,170,0.08);border:1px solid rgba(0,255,170,0.3);border-radius:20px;padding:6px 16px;text-decoration:none"><i class="ti ti-chart-bar"></i>View Live Dashboard ↗</a>
   </div>
 
 </div>
@@ -275,16 +296,14 @@ canvas#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-even
 const canvas=document.getElementById('bg-canvas');
 const ctx=canvas.getContext('2d');
 function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
-resize();
-window.addEventListener('resize',resize);
+resize();window.addEventListener('resize',resize);
 const dots=Array.from({length:120},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.3+0.2,tw:Math.random()*Math.PI*2,ts:Math.random()*.025+.008}));
 let mx=canvas.width/2,my=canvas.height/2;
 document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
 (function draw(){
   ctx.clearRect(0,0,canvas.width,canvas.height);
   dots.forEach(d=>{
-    d.tw+=d.ts;
-    const a=(Math.sin(d.tw)*.4+.5)*.5;
+    d.tw+=d.ts;const a=(Math.sin(d.tw)*.4+.5)*.5;
     const dx=d.x-mx,dy=d.y-my,dist=Math.sqrt(dx*dx+dy*dy);
     if(dist<130){d.x+=dx/dist*.5;d.y+=dy/dist*.5}
     if(d.x<0)d.x=canvas.width;if(d.x>canvas.width)d.x=0;
@@ -311,7 +330,7 @@ const io=new IntersectionObserver(entries=>{
 },{threshold:.3});
 document.querySelectorAll('.kpi-bar,.pane').forEach(el=>io.observe(el));
 
-['p1','p2','p3'].forEach(id=>{
+['p1','p2','p3','p4'].forEach(id=>{
   const el=document.getElementById(id);if(!el)return;
   el.addEventListener('mousemove',e=>{
     const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
